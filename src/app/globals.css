@@ -1,26 +1,65 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #030b24;
+  --foreground: #f8fafc;
+  --surface: #07163f;
+  --surface-elevated: #0b225c;
+  --border: #173a8a;
+  --muted: #b6c8eb;
+  --accent: #ff8c00;
+  --accent-bright: #ffa114;
+  --electric: #1d75ff;
+  --electric-glow: #38bdf8;
+  --danger-highlight: #ff1e2d;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-border: var(--border);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-bright: var(--accent-bright);
+  --color-electric: var(--electric);
+  --color-electric-glow: var(--electric-glow);
+  --color-danger-highlight: var(--danger-highlight);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
+  background-color: #030c29;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
+}
+
+.bg-royal-backdrop {
+  background-color: #030c29;
+  background-image:
+    radial-gradient(circle at 82% 14%, rgba(29, 117, 255, 0.24), transparent 44%),
+    radial-gradient(circle at 14% 52%, rgba(14, 165, 233, 0.14), transparent 46%),
+    radial-gradient(circle at 75% 84%, rgba(29, 117, 255, 0.18), transparent 48%),
+    linear-gradient(180deg, #04123c 0%, #030d2c 50%, #02081f 100%);
+}
+
+::selection {
+  background-color: rgba(255, 140, 0, 0.3);
+  color: #ffffff;
+}
+
+@layer base {
+  button:not(:disabled),
+  [role="button"]:not(:disabled),
+  select:not(:disabled),
+  input[type="checkbox"]:not(:disabled) {
+    cursor: pointer;
+  }
 }

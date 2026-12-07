@@ -1,5 +1,6 @@
 import { AboutSection } from "@/components/AboutSection";
 import { AdvertisementSection } from "@/components/AdvertisementSection";
+import { BusinessDirectorySection } from "@/components/BusinessDirectorySection";
 import { CollaborationSection } from "@/components/CollaborationSection";
 import { ContactSection } from "@/components/ContactSection";
 import { DisclaimerSection } from "@/components/DisclaimerSection";
@@ -10,13 +11,6 @@ import { ProjectsSection } from "@/components/ProjectsSection";
 import { portfolioData } from "@/data/portfolio";
 
 export default function Home() {
-  const linkedinUrl =
-    portfolioData.socials.find((s) => s.label === "LinkedIn")?.href ??
-    "https://www.linkedin.com";
-  const instagramUrl =
-    portfolioData.socials.find((s) => s.label === "Instagram")?.href ??
-    "https://www.instagram.com";
-
   const personJsonLd = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -65,12 +59,15 @@ export default function Home() {
           fullName={portfolioData.about.fullName}
           headline={portfolioData.about.headline}
           paragraphs={portfolioData.about.paragraphs}
+          platform={portfolioData.about.platform}
           education={portfolioData.about.education}
         />
 
         <ProjectsSection projects={portfolioData.projects} />
 
         <AdvertisementSection />
+
+        <BusinessDirectorySection />
 
         <CollaborationSection contactEmail={portfolioData.email} />
 
@@ -86,8 +83,7 @@ export default function Home() {
       <Footer
         brandPrimary={portfolioData.brandPrimary}
         brandAccent={portfolioData.brandAccent}
-        linkedinUrl={linkedinUrl}
-        instagramUrl={instagramUrl}
+        socials={portfolioData.socials}
       />
     </div>
   );

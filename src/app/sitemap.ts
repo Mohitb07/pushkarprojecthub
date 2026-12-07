@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { directoryBusinesses } from "@/data/directory";
 import { portfolioData } from "@/data/portfolio";
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -6,9 +7,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      lastModified: "2026-12-06",
+      lastModified: "2026-12-07",
       changeFrequency: "monthly",
       priority: 1,
     },
+    ...directoryBusinesses.map((business) => ({
+      url: `${baseUrl}/directory/${business.slug}`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
   ];
 }

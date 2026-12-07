@@ -29,6 +29,22 @@ export interface ProjectItem {
   featured?: boolean;
 }
 
+export interface MissionPillar {
+  title: string;
+  description: string;
+}
+
+export interface PlatformAbout {
+  title: string;
+  foundedDate: string;
+  intro: string;
+  missionHeading: string;
+  pillars: MissionPillar[];
+  vision: string;
+  motto: string;
+  attribution: string;
+}
+
 export interface PortfolioData {
   brandPrimary: string;
   brandAccent: string;
@@ -47,6 +63,7 @@ export interface PortfolioData {
     fullName: string;
     headline: string;
     paragraphs: string[];
+    platform: PlatformAbout;
     education: EducationItem[];
   };
   projects: ProjectItem[];
@@ -90,6 +107,10 @@ export const portfolioData: PortfolioData = {
       label: "Instagram",
       href: "https://www.instagram.com/pushkar_project_hub?gwpx=MWx0a2FtYjMzajRwZA%3D%3D&utm_source=qr",
     },
+    {
+      label: "Telegram",
+      href: "https://t.me/Pushkar_Project_Hub",
+    },
   ],
   about: {
     fullName: "PUSHKAR SINGH BISHT",
@@ -100,6 +121,45 @@ export const portfolioData: PortfolioData = {
       "I am passionate about understanding business problems, exploring data, and discovering insights that can help improve decision-making. I value accuracy, logical thinking, and attention to detail when working with information.",
       "I enjoy taking on new challenges, developing practical solutions, and continuously improving my analytical abilities. My aim is to turn complex information into clear, meaningful insights and contribute to business growth through data-driven thinking.",
     ],
+    platform: {
+      title: "About Pushkar_Project_Hub",
+      foundedDate: "7 December 2026",
+      intro:
+        "Founded on 7 December 2026, Pushkar_Project_Hub is an independent digital platform created to showcase technology projects, practical learning, professional development and career opportunities.",
+      missionHeading:
+        "Our mission is to connect learning with practical implementation through:",
+      pillars: [
+        {
+          title: "Technology Projects",
+          description:
+            "SQL Server, database management, data analytics and other practical projects.",
+        },
+        {
+          title: "Project Documentation",
+          description:
+            "Project guides, PDFs and learning resources for students.",
+        },
+        {
+          title: "Career Opportunities",
+          description: "Sharing job updates and professional opportunities.",
+        },
+        {
+          title: "Business & Services Directory",
+          description:
+            "A platform for independent businesses and service providers to promote their services.",
+        },
+        {
+          title: "Learning & Development",
+          description:
+            "Encouraging students and aspiring professionals to build practical skills.",
+        },
+      ],
+      vision:
+        "Pushkar_Project_Hub aims to create a space where students, learners, professionals, recruiters and independent businesses can discover opportunities and grow.",
+      motto: "Learn. Build. Showcase. Grow.",
+      attribution:
+        "Founded and managed independently by Pushkar Singh Bisht.",
+    },
     education: [
       {
         institution: "Indira Gandhi National Open University (IGNOU), Delhi",

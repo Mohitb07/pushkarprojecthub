@@ -120,8 +120,11 @@ async function DirectoryBusinessContent({
             </ul>
           </div>
 
-          {/* Direct Contact Numbers */}
-          {business.phones.length > 0 ? (
+          {/* Direct Contact & Location */}
+          {business.phones.length > 0 ||
+          business.email ||
+          business.website ||
+          business.address ? (
             <div className="mt-6 border-t border-border/60 pt-5">
               <p className="font-mono text-xs uppercase tracking-wider text-accent">
                 Direct Service Inquiry
@@ -130,13 +133,37 @@ async function DirectoryBusinessContent({
                 {business.phones.map((phone) => (
                   <a
                     key={phone}
-                    href={`tel:${phone}`}
+                    href={`tel:${phone.replace(/\s+/g, "")}`}
                     className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:border-accent hover:text-accent"
                   >
                     <span>Call {phone}</span>
                   </a>
                 ))}
+                {business.email ? (
+                  <a
+                    href={`mailto:${business.email}`}
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <span>{business.email}</span>
+                  </a>
+                ) : null}
+                {business.website ? (
+                  <a
+                    href={business.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-full border border-border bg-background/80 px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:border-accent hover:text-accent"
+                  >
+                    <span>Visit Website ↗</span>
+                  </a>
+                ) : null}
               </div>
+              {business.address ? (
+                <p className="mt-3 text-xs leading-relaxed text-muted">
+                  <span className="font-semibold text-white">Address:</span>{" "}
+                  {business.address}
+                </p>
+              ) : null}
             </div>
           ) : null}
         </div>

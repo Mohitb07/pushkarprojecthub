@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 1,
     },
+    {
+      url: `${baseUrl}/discovery`,
+      lastModified: "2026-12-07",
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
     ...directoryBusinesses.map((business) => ({
       url: `${baseUrl}/directory/${business.slug}`,
       lastModified: "2026-12-07",

@@ -95,6 +95,7 @@ export const portfolioData: PortfolioData = {
       variant: "highlight",
     },
     { label: "Advertisement", href: "#advertisement" },
+    { label: "Directory", href: "#business-directory" },
     { label: "Collaboration", href: "#collaboration" },
     { label: "Disclaimer", href: "#disclaimer" },
   ],

@@ -28,13 +28,13 @@ const MEMBERSHIP_PLANS: MembershipPlan[] = [
   {
     name: "Half-Yearly Membership",
     renewal: "Renewal every 6 months",
-    price: "₹15,000",
+    price: "₹30,000",
     periodUnit: "/ 6 months",
   },
   {
     name: "Annual Membership",
     renewal: "Renewal every 12 months",
-    price: "₹20,000",
+    price: "₹50,000",
     periodUnit: "/ 12 months",
     featured: true,
   },
@@ -56,10 +56,7 @@ export function CollaborationSection({
   const [selectedPlan, setSelectedPlan] = useState<MembershipPlan | null>(null);
 
   return (
-    <section
-      id="collaboration"
-      className="scroll-mt-20 py-16 sm:py-20"
-    >
+    <section id="collaboration" className="scroll-mt-20 py-16 sm:py-20">
       <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal delayMs={0}>
           <SectionHeading

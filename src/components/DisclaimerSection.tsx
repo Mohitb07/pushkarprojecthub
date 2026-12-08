@@ -90,9 +90,12 @@ export function DisclaimerSection() {
               <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
                 <p>
                   This project is independently conceptualized, developed, and
-                  maintained by <strong className="text-white">Pushkar Singh Bisht</strong>{" "}
-                  under <strong className="text-white">Pushkar_Project_Hub</strong>{" "}
-                  for educational, demonstration, development, and portfolio purposes.
+                  maintained by{" "}
+                  <strong className="text-white">Pushkar Singh Bisht</strong>{" "}
+                  under{" "}
+                  <strong className="text-white">Pushkar_Project_Hub</strong>{" "}
+                  for educational, demonstration, development, and portfolio
+                  purposes.
                 </p>
 
                 <h4 className="pt-2 font-semibold text-white">
@@ -117,8 +120,9 @@ export function DisclaimerSection() {
                 </h4>
                 <p>
                   This project is independently developed and is not represented
-                  as an official product, service, partnership, or undertaking of
-                  any external organization unless expressly authorized in writing.
+                  as an official product, service, partnership, or undertaking
+                  of any external organization unless expressly authorized in
+                  writing.
                 </p>
                 <p>
                   All project ownership claims are limited to original materials
@@ -128,11 +132,11 @@ export function DisclaimerSection() {
             </article>
           </Reveal>
 
-          {/* 3. Business & Services Directory Disclaimer */}
+          {/* 2. Business & Services Directory Disclaimer */}
           <Reveal delayMs={220} className="lg:col-span-2">
             <article className="rounded-2xl border border-border bg-surface/85 p-6 sm:p-7">
               <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                3. Business &amp; Services Directory Disclaimer
+                2. Business &amp; Services Directory Disclaimer
               </p>
 
               <p className="mt-4 text-sm font-medium leading-relaxed text-white sm:text-base">

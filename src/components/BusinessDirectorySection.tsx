@@ -2,13 +2,13 @@ import Link from "next/link";
 import { DirectoryBusinessCard } from "@/components/DirectoryBusinessCard";
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
-import { directoryBusinesses } from "@/data/directory";
+import { getDirectoryBusiness } from "@/data/directory";
 
 /**
- * Business & Services Directory section displaying featured listing cards and a View All CTA to /discovery.
+ * Homepage feature for PLUS-IS with a link to the full directory.
  */
 export function BusinessDirectorySection() {
-  const previewBusinesses = directoryBusinesses.slice(0, 3);
+  const featuredBusiness = getDirectoryBusiness("plus-is");
 
   return (
     <section id="business-directory" className="scroll-mt-20 py-16 sm:py-20">
@@ -21,13 +21,11 @@ export function BusinessDirectorySection() {
           />
         </Reveal>
 
-        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {previewBusinesses.map((business, index) => (
-            <Reveal key={business.slug} delayMs={80 + index * 90}>
-              <DirectoryBusinessCard business={business} />
-            </Reveal>
-          ))}
-        </div>
+        {featuredBusiness ? (
+          <Reveal delayMs={80} className="mx-auto max-w-sm">
+            <DirectoryBusinessCard business={featuredBusiness} />
+          </Reveal>
+        ) : null}
 
         <div className="mt-8 flex justify-center">
           <Link

@@ -109,14 +109,13 @@ export const directoryBusinesses: DirectoryBusiness[] = [
         height: isLandscape ? 1086 : 1448,
       };
     }),
-    videos: Array.from({ length: 4 }, (_, index) => {
-      const num = index + 1;
-      return {
-        title: `Carpentry Showcase #${num}`,
+    videos: [
+      {
+        title: "Carpentry Showcase",
         description: "A look at the work of Alam Saifi Carpenter.",
-        src: `/videos/carpenter-${num}.mp4`,
-      };
-    }),
+        src: "/videos/carpenter-1.mp4",
+      },
+    ],
   },
   {
     slug: "iconcept-and-productions",
@@ -188,6 +187,100 @@ export const directoryBusinesses: DirectoryBusiness[] = [
         title: "Dev Bhoomi Tent House Video Showcase",
         description: "A look at the event setups by Dev Bhoomi Tent House.",
         src: "/videos/devbhoomi-tent-house.mp4",
+      },
+    ],
+  },
+  {
+    slug: "bird-netting-control",
+    name: "Bird Netting Control",
+    category: "Bird Control Services",
+    tagline: "Professional Bird Control Services",
+    description:
+      "Installation of balcony safety nets, bird and pigeon netting, and anti-bird spikes for residential and commercial properties across Delhi.",
+    serviceArea: "Delhi",
+    phones: ["+91 93113 37082"],
+    website: "https://www.birdnettingcontrol.com/",
+    services: [
+      "Balcony Safety Nets",
+      "Anti-Bird Nets",
+      "Pigeon Safety Nets",
+      "Bird Netting",
+      "Anti-Bird Spikes",
+    ],
+    coverImage: {
+      src: "/images/bird-netting-control/Bird%20Netting%20Control%20Photo%2001.jpeg",
+      alt: "Bird Netting Control services and contact information poster",
+      width: 1199,
+      height: 1312,
+    },
+    posters: [
+      { number: "02", width: 1206, height: 892 },
+      { number: "03", width: 188, height: 236 },
+      { number: "04", width: 1206, height: 1558 },
+      { number: "05", width: 1206, height: 1599 },
+      { number: "06", width: 1206, height: 1435 },
+      { number: "07", width: 1206, height: 1464 },
+      { number: "08", width: 936, height: 1497 },
+    ].map(({ number, width, height }) => ({
+      title: `Bird Netting Control Photo ${number}`,
+      alt: `Bird Netting Control gallery photo ${number}`,
+      src: `/images/bird-netting-control/Bird%20Netting%20Control%20Photo%20${number}.jpeg`,
+      width,
+      height,
+    })),
+    videos: [
+      {
+        title: "Bird Netting Control Showcase",
+        description: "A video from the Bird Netting Control showcase.",
+        src: "/videos/Bird%20Netting%20Control%20Video%2002.mp4",
+      },
+    ],
+  },
+  {
+    slug: "plus-is",
+    name: "PLUS-IS Training Institute",
+    category: "IT & Data Training",
+    tagline: "Build In-Demand IT & Data Skills for a Better Career",
+    description:
+      "Classroom training in SQL Server, Power BI, Advanced Excel, VBA, Python, MIS reporting, and data visualization, with branches in Sangam Vihar and Devli Khanpur.",
+    serviceArea: "Sangam Vihar & Devli Khanpur, New Delhi",
+    phones: ["+91 81308 02001", "+91 98710 43396"],
+    email: "info@plus-is.com",
+    website: "https://www.plus-is.com/",
+    services: [
+      "SQL Server",
+      "Power BI",
+      "Advanced Excel",
+      "VBA",
+      "Python",
+      "MIS Reporting",
+      "Data Visualization",
+    ],
+    coverImage: {
+      src: "/images/plus-is/PLUS-IS%20Institute%20Photo%2001.jpeg",
+      alt: "PLUS-IS Training Institute courses and branch information poster",
+      width: 1199,
+      height: 1312,
+    },
+    posters: [
+      { number: "02", height: 897 },
+      { number: "03", height: 1515 },
+      { number: "04", height: 1505 },
+      { number: "05", height: 1526 },
+      { number: "06", height: 1505 },
+      { number: "07", height: 1516 },
+    ].map(({ number, height }) => ({
+      title: `PLUS-IS Institute Photo ${number}`,
+      alt: `PLUS-IS Training Institute gallery photo ${number}`,
+      src: `/images/plus-is/PLUS-IS%20Institute%20Photo%20${number}.jpeg`,
+      width: 1206,
+      height,
+    })),
+    videos: [
+      {
+        title: "PLUS-IS Training Institute Showcase",
+        description: "A video from PLUS-IS Training Institute.",
+        src: "/videos/PLUS-IS%20Institute%20Video%2001.mov",
       },
     ],
   },

@@ -14,7 +14,7 @@ interface AboutSectionProps {
 
 /**
  * Single-page About Me section presenting Pushkar Singh Bisht's bio, tool logos,
- * Pushkar_Project_Hub mission & overview, and education history.
+ * Pushkar_Project_Hub company overview, and education history.
  */
 export function AboutSection({
   fullName,
@@ -88,72 +88,49 @@ export function AboutSection({
         {/* Tool logos */}
         <ToolLogos />
 
-        {/* About Pushkar_Project_Hub subsection */}
-        <div className="mt-14">
-          <Reveal delayMs={0}>
-            <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="h-4 w-[3px] rounded-full bg-accent"
-                />
-                <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.22em] text-accent">
-                  {platform.title}
-                </h3>
+        <Reveal className="mt-14">
+          <section
+            aria-labelledby="company-about-heading"
+            className="rounded-2xl border border-border bg-surface/85 p-6 shadow-[0_12px_36px_rgba(2,8,28,0.45)] sm:p-8"
+          >
+            <header className="text-center">
+              <h3 id="company-about-heading" className="break-words text-2xl font-bold text-white sm:text-3xl">
+                {platform.brand}
+              </h3>
+              <p className="mt-3 inline-flex rounded-full bg-accent/15 px-3 py-1 text-sm font-semibold text-accent">
+                Main Brand
+              </p>
+              <p className="mt-3 text-muted">Owned by {platform.owner}</p>
+              <p className="mt-1 text-sm text-muted">
+                Founded on <time dateTime="2026-12-06">{platform.foundedDate}</time>
+              </p>
+            </header>
+
+            <div className="mt-6 border-y border-border/60 py-6">
+              <h4 className="text-lg font-bold text-white">Business activities</h4>
+              <ul className="mt-3 list-disc space-y-2 pl-5 text-foreground/95 marker:text-accent">
+                {platform.activities.map((activity) => (
+                  <li key={activity}>{activity}</li>
+                ))}
+              </ul>
+            </div>
+
+            <dl className="mt-6 space-y-3 text-muted">
+              <div>
+                <dt className="inline font-semibold text-white">Legal structure</dt>{" "}
+                <dd className="inline">{platform.legalStructure}</dd>
               </div>
-              <span className="inline-flex rounded-full border border-blue-400/40 bg-surface-elevated/70 px-3 py-1 font-mono text-[11px] font-medium text-muted">
-                Founded · {platform.foundedDate}
-              </span>
-            </div>
-          </Reveal>
-
-          <Reveal delayMs={70}>
-            <div className="rounded-2xl border border-border bg-surface/85 p-6 shadow-[0_12px_36px_rgba(2,8,28,0.45)] sm:p-7">
-              <p className="text-base leading-relaxed text-foreground/95">
-                {platform.intro}
-              </p>
-              <p className="mt-4 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-accent sm:text-sm">
-                {platform.missionHeading}
-              </p>
-            </div>
-          </Reveal>
-
-          <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {platform.pillars.map((pillar, index) => (
-              <Reveal key={pillar.title} delayMs={90 + index * 60}>
-                <article className="flex h-full flex-col rounded-2xl border border-border bg-surface/85 p-5 transition-colors hover:border-accent/55">
-                  <div className="flex items-center gap-2.5">
-                    <span className="font-mono text-xs font-bold text-accent">
-                      0{index + 1}
-                    </span>
-                    <h4 className="text-base font-bold text-white">
-                      {pillar.title}
-                    </h4>
-                  </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
-                    {pillar.description}
-                  </p>
-                </article>
-              </Reveal>
-            ))}
-
-            <Reveal delayMs={390}>
-              <article className="flex h-full flex-col justify-between rounded-2xl border border-accent/55 bg-gradient-to-b from-surface-elevated/90 to-surface p-5 shadow-[0_10px_30px_rgba(255,140,0,0.1)]">
-                <div>
-                  <p className="font-mono text-xs font-bold uppercase tracking-[0.18em] text-accent">
-                    {platform.motto}
-                  </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-foreground/95">
-                    {platform.vision}
-                  </p>
-                </div>
-                <p className="mt-4 border-t border-border/60 pt-3 text-xs font-semibold text-white">
-                  {platform.attribution}
-                </p>
-              </article>
-            </Reveal>
-          </div>
-        </div>
+              <div>
+                <dt className="inline font-semibold text-white">Owner</dt>{" "}
+                <dd className="inline">{platform.owner}</dd>
+              </div>
+              <div>
+                <dt className="inline font-semibold text-white">Brand</dt>{" "}
+                <dd className="inline">{platform.brand}</dd>
+              </div>
+            </dl>
+          </section>
+        </Reveal>
 
         {/* Education subsection */}
         <div className="mt-14">

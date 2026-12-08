@@ -68,18 +68,22 @@ export function Footer({ brandPrimary, brandAccent, socials }: FooterProps) {
             />
           </a>
 
-          <p className="max-w-md leading-relaxed">
-            © 2026{" "}
-            <span className="font-semibold text-white">
-              Pushkar Singh Bisht
-            </span>
-            {" · "}
-            <span className="font-semibold text-white">
-              {brandPrimary}
-            </span>{" "}
-            <span className="font-semibold text-accent">{brandAccent}</span>.
-            All rights reserved, subject to applicable third-party rights.
-          </p>
+          <div className="max-w-lg space-y-2 leading-relaxed">
+            <p className="font-semibold text-white">
+              © 2026 Pushkar Project Hub. All Rights Reserved.
+            </p>
+            <p>
+              <span className="font-semibold text-white">
+                {brandPrimary} {brandAccent}™
+              </span>{" "}
+              is a brand owned by Pushkar Singh Bisht.
+            </p>
+            <p>
+              All original content, designs, graphics and materials on this
+              website are protected by applicable copyright laws. Unauthorised
+              copying, reproduction or commercial use is prohibited.
+            </p>
+          </div>
         </div>
 
         <div className="flex items-center gap-4">

@@ -32,11 +32,17 @@ const MEMBERSHIP_PLANS: MembershipPlan[] = [
     periodUnit: "/ 6 months",
   },
   {
-    name: "Annual Membership",
-    renewal: "Renewal every 12 months",
+    name: "Premium Product Promotion Package",
     price: "₹50,000",
-    periodUnit: "/ 12 months",
     featured: true,
+    includes: [
+      "Website front-page product promotion.",
+      "Dedicated product showcase.",
+      "Instagram promotional posts.",
+      "Instagram Stories.",
+      "Sharing across available social media channels.",
+      "Coordinated promotional exposure.",
+    ],
   },
 ];
 
@@ -62,7 +68,7 @@ export function CollaborationSection({
           <SectionHeading
             eyebrow="03 / Collaboration | Membership"
             title="Showcase Your Website or Product"
-            description="Promote your website, digital product, or business through Pushkar Project Hub. Choose a membership plan to request a featured showcase on our platform."
+            description="Promote your website, digital product, or business through Pushkar Project Hub. Choose a membership plan or promotion package to request a featured showcase."
           />
         </Reveal>
 
@@ -97,7 +103,7 @@ export function CollaborationSection({
                     </span>
                     {plan.featured ? (
                       <span className="rounded-full border border-accent/60 bg-accent/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-accent">
-                        Best Value
+                        Pushkar Project Hub
                       </span>
                     ) : null}
                   </div>
@@ -105,16 +111,30 @@ export function CollaborationSection({
                   <h4 className="mt-3 text-lg font-bold text-white">
                     {plan.name}
                   </h4>
-                  <p className="mt-1 text-xs text-muted">{plan.renewal}</p>
+                  {plan.renewal && (
+                    <p className="mt-1 text-xs text-muted">{plan.renewal}</p>
+                  )}
 
                   <div className="mt-6 border-t border-border/60 pt-5">
                     <p className="text-3xl font-extrabold tracking-tight text-white">
                       {plan.price}
                     </p>
-                    <p className="mt-1 font-mono text-xs text-accent">
-                      {plan.periodUnit}
-                    </p>
+                    {plan.periodUnit && (
+                      <p className="mt-1 font-mono text-xs text-accent">
+                        {plan.periodUnit}
+                      </p>
+                    )}
                   </div>
+                  {plan.includes && (
+                    <div className="mt-4 text-sm text-muted">
+                      <p className="font-semibold text-white">Includes</p>
+                      <ul className="mt-2 list-disc space-y-1.5 pl-4 marker:text-accent">
+                        {plan.includes.map((benefit) => (
+                          <li key={benefit}>{benefit}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
                 </div>
 
                 <button

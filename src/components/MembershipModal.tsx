@@ -4,10 +4,11 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 
 export interface MembershipPlan {
   name: string;
-  renewal: string;
+  renewal?: string;
   price: string;
-  periodUnit: string;
+  periodUnit?: string;
   featured?: boolean;
+  includes?: string[];
 }
 
 interface MembershipModalProps {
@@ -92,8 +93,10 @@ export function MembershipModal({
   }, [onClose]);
 
   function buildRequestSummary() {
+    const price = [activePlan.price, activePlan.periodUnit].filter(Boolean).join(" ");
+    const terms = [price, activePlan.renewal].filter(Boolean).join(" — ");
     return [
-      `Membership Plan: ${activePlan.name} (${activePlan.price} ${activePlan.periodUnit} — ${activePlan.renewal})`,
+      `Membership Plan: ${activePlan.name} (${terms})`,
       `Website / Product Name: ${productName.trim()}`,
       `Website URL: ${websiteUrl.trim()}`,
       `Short Description: ${description.trim()}`,
@@ -169,15 +172,19 @@ export function MembershipModal({
             <p className="text-sm font-bold text-white sm:text-base">
               {activePlan.name}
             </p>
-            <p className="text-xs text-muted">{activePlan.renewal}</p>
+            {activePlan.renewal && (
+              <p className="text-xs text-muted">{activePlan.renewal}</p>
+            )}
           </div>
           <div className="text-right">
             <p className="text-2xl font-extrabold text-white">
               {activePlan.price}
             </p>
-            <p className="font-mono text-xs text-accent">
-              {activePlan.periodUnit}
-            </p>
+            {activePlan.periodUnit && (
+              <p className="font-mono text-xs text-accent">
+                {activePlan.periodUnit}
+              </p>
+            )}
           </div>
         </div>
 
@@ -231,7 +238,8 @@ export function MembershipModal({
               >
                 {plans.map((plan) => (
                   <option key={plan.name} value={plan.name}>
-                    {plan.name} — {plan.price} ({plan.renewal})
+                    {plan.name} — {plan.price}
+                    {plan.renewal ? ` (${plan.renewal})` : ""}
                   </option>
                 ))}
               </select>

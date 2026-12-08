@@ -1,12 +1,6 @@
 import { Reveal } from "@/components/Reveal";
 import { SectionHeading } from "@/components/SectionHeading";
 
-const PLUSIS_BANK_POINTS = [
-  "All accounts and transactions are fictional or simulated.",
-  "No real money is deposited, transferred or held.",
-  "No actual financial claims can be made through this application.",
-];
-
 interface DirectoryDisclaimerItem {
   number: number;
   title: string;
@@ -52,7 +46,7 @@ const DIRECTORY_DISCLAIMER_POINTS: DirectoryDisclaimerItem[] = [
 ];
 
 /**
- * Disclaimer section covering ownership, PLUSIS Bank educational notice, and the Business & Services Directory terms.
+ * Disclaimer section covering ownership, independence, and the Business & Services Directory terms.
  */
 export function DisclaimerSection() {
   return (
@@ -61,17 +55,18 @@ export function DisclaimerSection() {
         <Reveal delayMs={0}>
           <SectionHeading
             eyebrow="04 / Disclaimer"
-            title="Ownership, Independence, Educational & Directory Disclaimers"
+            title="Ownership, Independence & Directory Disclaimers"
           />
         </Reveal>
 
         <div className="grid gap-6 lg:grid-cols-2">
           {/* 1. Ownership & Independence Notice */}
-          <Reveal delayMs={90}>
+          <Reveal delayMs={90} className="lg:col-span-2">
             <article className="flex h-full flex-col rounded-2xl border border-border bg-surface/85 p-6 sm:p-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
+              <h3 className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
                 1. Ownership &amp; Independence Notice
-              </p>
+              </h3>
+              <p className="mt-2 text-sm text-muted">Pushkar_Project_Hub</p>
 
               <dl className="mt-4 grid gap-3 rounded-xl border border-border/70 bg-background/60 p-4 text-xs sm:grid-cols-2 sm:text-sm">
                 <div>
@@ -94,50 +89,42 @@ export function DisclaimerSection() {
 
               <div className="mt-5 space-y-3 text-sm leading-relaxed text-muted">
                 <p>
-                  This project is independently developed and maintained by
-                  Pushkar Singh Bisht for educational and demonstration
-                  purposes.
+                  This project is independently conceptualized, developed, and
+                  maintained by <strong className="text-white">Pushkar Singh Bisht</strong>{" "}
+                  under <strong className="text-white">Pushkar_Project_Hub</strong>{" "}
+                  for educational, demonstration, development, and portfolio purposes.
+                </p>
+
+                <h4 className="pt-2 font-semibold text-white">
+                  Project Ownership &amp; Intellectual Property
+                </h4>
+                <p>
+                  The original project concept, database architecture, database
+                  structures, SQL scripts, stored procedures, triggers,
+                  programming logic, documentation, and other original materials
+                  are the intellectual work of Pushkar Singh Bisht, operating
+                  under Pushkar_Project_Hub, subject to applicable third-party
+                  rights and licenses.
                 </p>
                 <p>
-                  The project makes no claim that PLUSIS has granted Pushkar
-                  Singh Bisht any ownership, intellectual property rights,
-                  license, authorization or other rights.
+                  No ownership or exclusive rights are claimed over third-party
+                  software, tools, libraries, trademarks, logos, or other
+                  materials belonging to their respective owners.
+                </p>
+
+                <h4 className="pt-2 font-semibold text-white">
+                  Independence Declaration
+                </h4>
+                <p>
+                  This project is independently developed and is not represented
+                  as an official product, service, partnership, or undertaking of
+                  any external organization unless expressly authorized in writing.
                 </p>
                 <p>
-                  The use of the name PLUSIS does not imply any ownership,
-                  sponsorship, partnership or affiliation with an organization
-                  named PLUSIS.
+                  All project ownership claims are limited to original materials
+                  and contributions created by the project owner.
                 </p>
               </div>
-            </article>
-          </Reveal>
-
-          {/* 2. Educational Disclaimer — PLUSIS Bank */}
-          <Reveal delayMs={180}>
-            <article className="flex h-full flex-col rounded-2xl border border-border bg-surface/85 p-6 sm:p-7">
-              <p className="font-mono text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-                2. Educational Disclaimer — PLUSIS Bank
-              </p>
-
-              <p className="mt-4 text-sm font-medium leading-relaxed text-white sm:text-base">
-                PLUSIS Bank is a simulated banking software project, not an
-                actual financial institution.
-              </p>
-
-              <ul className="mt-5 space-y-3">
-                {PLUSIS_BANK_POINTS.map((point) => (
-                  <li
-                    key={point}
-                    className="flex items-start gap-3 rounded-xl border border-border/60 bg-background/55 px-4 py-3 text-sm leading-relaxed text-muted"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent"
-                    />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
             </article>
           </Reveal>
 
